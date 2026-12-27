@@ -1,0 +1,6 @@
+# Publicatie
+GitHub Pages: Source: Deploy from a branch; branch main; /(root). Zet geen CNAME op dit project als het domein van een user-site geërfd wordt. Controleer bij een 404 dat de custom domain-configuratie van de hoofdsite in hetzelfde account staat; anders vraagt het hoofddomein om een koppeling naar deze projectsite. Op GitHub Free is een openbare repository nodig, tenzij er een geschikt betaald abonnement is.
+
+De pagina gebruikt geen geheime Supabase sleutel in de frontend. De Edge Function verwerkt alleen vakantiedata via een RPC die uitsluitend voor service_role toegankelijk is. Stemlinks bevatten geheime tokens als URL-fragment; deelnemers kiezen een eigen voornaam en ranking. Deel de beheerlink niet. De SQL is alleen voor documentatie; de migratie is reeds toegepast. De zeven codes staan niet in Git.
+
+Prijzen zijn indicaties uit Excel en de handmatige prijscheck. Afbeeldingen worden geladen vanaf advertentie- en reisbronnen; links kunnen veranderen. Vervang ze desgewenst door eigen/licentiegeschikte foto's.
