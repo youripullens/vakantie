@@ -1,6 +1,6 @@
 # Zomer 2027 — vakantie
 
-De vier villa's en gezamenlijke top-4-stemming voor zeven deelnemers.
+De drie villa's en gezamenlijke top-3-stemming voor zeven deelnemers.
 
 - Live groepssite: https://youripullens.nl/vakantie/ (publicatiekopie in `youripullens/Kerstlijstje/vakantie/`).
 - Afzonderlijke GitHub Pages-site: https://youripullens.github.io/vakantie/ zodra Pages op `main` / `/(root)` is geactiveerd.
