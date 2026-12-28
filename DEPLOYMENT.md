@@ -6,4 +6,4 @@ Deze repository is de aparte broncode-repository en kan privé blijven. Bij fron
 
 De statische site bevat geen publieke Supabase-privésleutels. De Edge Function vakantie-2027-voting in Dashboard-Winkel verwerkt uitsluitend vakantiedata via de service-only RPC vakantie_vote_api. Geheimen (persoonlijke stemcodes en de beheercode) staan niet in Git. De SQL is documentatie; de migratie is reeds toegepast. Admin kan stemmen sluiten en heropenen. Elke van 7 deelnemers kan 1 volledige rangschikking opslaan en later wijzigen.
 
-Prijzen zijn indicaties uit Excel en de handmatige prijscheck. Afbeeldingen worden geladen vanaf advertentie- en reisbronnen; links kunnen veranderen. Vervang ze desgewenst door eigen/licentiegeschikte foto's.
+Prijzen zijn indicaties uit de handmatige prijscheck van 28 december 2026. De stemming gebruikt drie actieve accommodaties en 3/2/1 punten. Afbeeldingen worden geladen vanaf advertentie- en reisbronnen; links kunnen veranderen. Vervang ze desgewenst door eigen/licentiegeschikte foto's.
