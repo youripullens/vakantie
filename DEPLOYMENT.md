@@ -1,9 +1,13 @@
 # Publicatie — Zomer 2027
 
-De hoofdsite youripullens.nl heeft haar custom domain in de repository youripullens/Kerstlijstje. De publicatiekopie staat daarom in `Kerstlijstje/vakantie/` op main. De beoogde URL is https://youripullens.nl/vakantie/. DNS, CNAME en bestaande homepage zijn niet gewijzigd.
+De repository `youripullens/vakantie` publiceert de site via GitHub Pages vanaf main, de root van de repository. Het custom domain is https://optijonko.nl/ (CNAME). De oude locatie `youripullens.nl/vakantie/` in `youripullens/Kerstlijstje` is alleen een doorverwijzing; bij verdere inhoudswijzigingen is kopiëren naar die repository niet nodig. De oude stem- en beheerlinks behouden hun URL-fragment. Zet Enforce HTTPS aan in GitHub zodra beschikbaar.
 
-Deze repository is de aparte broncode-repository en kan privé blijven. Bij frontendwijzigingen moet de gewijzigde index.html, style.css en app.js ook naar de map vakantie/ in Kerstlijstje worden gekopieerd. Daar draait GitHub Pages automatisch bij elke commit. Er is bewust geen GitHub PAT of extra CI-secret aangemaakt.
+## Backend en beveiliging
 
-De statische site bevat geen publieke Supabase-privésleutels. De Edge Function vakantie-2027-voting in Dashboard-Winkel verwerkt uitsluitend vakantiedata via de service-only RPC vakantie_vote_api. Geheimen (persoonlijke stemcodes en de beheercode) staan niet in Git. De SQL is documentatie; de migratie is reeds toegepast. Admin kan stemmen sluiten en heropenen. Elke van 7 deelnemers kan 1 volledige rangschikking opslaan en later wijzigen.
+De site gebruikt het bestaande, privé afgeschermde schema `vakantie_app` in Supabase Dashboard-Winkel. De Edge Function `vakantie-2027-voting` verwerkt uitsluitend vakantiedata via de service-only RPC's `vakantie_vote_api` en `vakantie_rate_limit`. Persoonlijke stemcodes en de beheercode worden alleen als hashes in de database bewaard; geheime sleutels staan niet in Git of frontendcode.
 
-Prijzen zijn indicaties uit de handmatige prijscheck van 28 december 2026. De stemming gebruikt drie actieve accommodaties en 3/2/1 punten. Afbeeldingen worden geladen vanaf advertentie- en reisbronnen; links kunnen veranderen. Vervang ze desgewenst door eigen/licentiegeschikte foto's.
+De limiter accepteert per minuut maximaal 60 verzoeken per herkenbare client en 300 totaal. Er worden dagelijks wisselende, met een serversleutel afgeleide clienthashes opgeslagen, geen ruwe IP-adressen, en oude vensters worden bij volgende activiteit na 10 minuten opgeschoond. IP-headers bieden slechts best-effort clientherkenning; de globale limiet staat los daarvan. Dit is applicatieniveau, niet een volledige netwerk-DDoS-beveiliging. De HTML gebruikt een CSP-meta-tag: uitsluitend eigen scripts/CSS, expliciete foto-hosts en een expliciet Supabase-endpoint. GitHub Pages ondersteunt hiermee geen header-only CSP-directieven zoals frame-ancestors.
+
+De SQL-bestanden zijn documentatie van toegepaste migraties; niet opnieuw uitvoeren op productie. Admin kan stemmen sluiten en heropenen. Elke van 7 deelnemers kan 1 volledige rangschikking opslaan en later wijzigen.
+
+Prijzen zijn indicaties uit de handmatige prijscheck van 28 december 2026. De stemming gebruikt drie actieve accommodaties en 3/2/1 punten. Afbeeldingen worden geladen vanaf advertentie- en reisbronnen; links kunnen veranderen.
